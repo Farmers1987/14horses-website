@@ -429,7 +429,8 @@ def page(t: dict) -> str:
         else f'          <a href="#{i}">{l}</a>' for i, l in zip(nav_ids, t["nav"]))
     en_cur = 'aria-current="true"' if t["lang"] == "en" else ""
     lt_cur = 'aria-current="true"' if t["lang"] == "lt" else ""
-    strip = "\n".join(f"        <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in t["strip"][:2])
+    strip_items = [t["strip"][0], (t["c_lunch"], t["c_lunch_v"]), t["strip"][1]]  # festive lunch next to opening hours
+    strip = "\n".join(f"        <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in strip_items)
     a3, b3 = t["strip"][2]
     bib = (f'<img class="bib" src="{BIB_LOGO}" alt="{t['bib_alt']}" width="56" height="56">' if BIB_LOGO
            else '<span class="bib bib--todo" role="img" aria-label="MICHELIN Bib Gourmand 2026"><span class="todo">[Bib Gourmand logo]</span></span>')

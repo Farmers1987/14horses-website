@@ -812,3 +812,8 @@ html.promo-open { overflow: hidden; }
 
 /* Contact: festive lunch and address stay in the left column, under the opening hours */
 @media (min-width: 641px) { .contact-grid__left { grid-column: 1; } }
+
+/* Hours strip: four items (opening hours, festive lunch, address, Michelin) */
+.strip .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+@media (max-width: 1000px) { .strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .strip .wrap { grid-template-columns: minmax(0, 1fr); } }
