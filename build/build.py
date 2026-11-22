@@ -121,6 +121,7 @@ EN = {
     "contact_h2": "Contact",
     "c_hours": "Opening hours", "c_hours_v": "Tuesday–Thursday 17:00–22:00<br>Friday–Saturday 17:00–23:00",
     "c_phone": "Phone number", "c_email": "Email", "c_social": "Social media", "c_closed": "Sunday–Monday closed",
+    "c_lunch": "Festive season lunch", "c_lunch_v": "Tuesday–Friday 12:00–15:00",
     "aria_main": "Main", "aria_footer": "Footer", "bib_alt": "MICHELIN Guide 2026",
     "c_write": "Write or call", "c_addr": "Address", "c_follow": "Follow the season",
     "policy_h2": "Restaurant policy", "policy_sub": "Restaurant Rules and Reservation Terms",
@@ -229,6 +230,7 @@ LT = {
     "contact_h2": "Kontaktai",
     "c_hours": "Darbo valandos", "c_hours_v": "Antradieniais–ketvirtadieniais 17:00–22:00<br>Penktadieniais–šeštadieniais 17:00–23:00",
     "c_phone": "Tel. nr.", "c_email": "El. paštas", "c_social": "Socialiniai tinklai", "c_closed": "Sekmadieniais ir pirmadieniais nedirbame.",
+    "c_lunch": "Šventinio laikotarpio pietūs", "c_lunch_v": "Antradieniais–penktadieniais 12:00–15:00",
     "aria_main": "Pagrindinis meniu", "aria_footer": "Poraštė", "bib_alt": "MICHELIN gidas 2026",
     "c_write": "Rašykite ar skambinkite", "c_addr": "Adresas", "c_follow": "Sekite sezoną",
     "policy_h2": "Restorano taisyklės", "policy_sub": "Restorano taisyklės ir rezervavimo sąlygos",
@@ -629,7 +631,8 @@ def page(t: dict) -> str:
       <div><span class="label">{t['c_email']}</span><a href="mailto:{mail}">{mail}</a></div>
       <div><span class="label">{t['c_hours']}</span><span>{t['c_hours_v']}</span><span class="muted">{t['c_closed']}</span></div>
       <div><span class="label">{t['c_social']}</span><a class="ig" href="{CONTACT['instagram_url']}" rel="noopener" target="_blank">{IG_SVG}<span>{CONTACT['instagram_handle']}</span></a></div>
-      <div><span class="label">{t['c_addr']}</span><a href="{CONTACT['maps']}" rel="noopener" target="_blank">{CONTACT['address']}<br>Senatorių Pasažas</a></div>
+      <div class="contact-grid__left"><span class="label">{t['c_lunch']}</span><span>{t['c_lunch_v']}</span></div>
+      <div class="contact-grid__left"><span class="label">{t['c_addr']}</span><a href="{CONTACT['maps']}" rel="noopener" target="_blank">{CONTACT['address']}<br>Senatorių Pasažas</a></div>
     </div>
   </section>
 
