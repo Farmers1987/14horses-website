@@ -29,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preload" href="/assets/fonts/ZillaSlab-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Karla.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=397e9f08">
+<link rel="stylesheet" href="/assets/style.css?v=b08a3b59">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"14 Horses","url":"https://14horses.lt/","image":"https://14horses.lt/assets/img/hero-wide.jpg","address":{"@type":"PostalAddress","streetAddress":"Dominikonų g. 11","addressLocality":"Vilnius","addressCountry":"LT"},"telephone":"+37061250845","email":"14horses@bfr.lt","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"23:00"}],"servesCuisine":"Baltic, Scandinavian","acceptsReservations":"True"}
 </script>
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg><svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span aria-hidden="true">Menu</span></button>
     <div class="nav__links" id="nav-links">
           <a href="#about">About us</a>
-          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Menu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Christmas tasting menu</button><button type="button" class="nav__subitem" data-soon>À la carte</button></div></div>
+          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Menu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Christmas tasting menu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
           <a href="#farmers-circle">Farmers Circle</a>
           <a href="#events">Events</a>
           <a href="#policy">Policy</a>
@@ -237,7 +237,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mdlg__scroll">
-    <section class="mdlg__card" id="mpanel-tasting" data-menu-panel="tasting">
+    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Christmas tasting menu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-tasting" id="mpanel-tasting" data-menu-panel="tasting">
       <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
       <h2 class="mdlg__title">Christmas Tasting Menu</h2>
       <ul class="mdlg__list">
@@ -253,6 +254,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
       <p class="mdlg__price">65 €</p>
       <div class="mdlg__notes"><p>Please inform our staff of any dietary preferences before ordering.</p><p>A 10% service charge is added to the bill.</p></div>
+    </section>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-alacarte" id="mpanel-alacarte" data-menu-panel="alacarte" hidden>
+      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
+      <h2 class="mdlg__title">À la carte</h2>
+      <ul class="mdlg__list">
+        <li class="mdlg__section"><h3>Appetisers</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>14 Horses Bread Selection</h4><span class="mdlg__cost">8</span></div><p>Poppy seed sourdough, Bistro Deluxe malt bread, kefir butter, herb salt</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Farmers Circle Platter</h4><span class="mdlg__cost">22</span></div><p>Farmers Circle cured meats, selected Danish cheeses, cherry jam, mostarda</p></li>
+        <li class="mdlg__section"><h3>Starters</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Beef Tartare</h4><span class="mdlg__cost">16</span></div><p>Brioche, organic beef, hazelnuts, plum, Gammel Knas cheese</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Sardine Crudo</h4><span class="mdlg__cost">15</span></div><p>Cured Baltic sardines, fennel, sea buckthorn, buckwheat croustade</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Shrimp Smørrebrød</h4><span class="mdlg__cost">24</span></div><p>Poppy seed bread, fjord shrimps, tarragon, trout roe, organic egg</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Beef Terrine</h4><span class="mdlg__cost">22</span></div><p>Organic beef, whipped butter, mostarda, salted cucumber, Bistro Deluxe bread</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilled Duck Hearts</h4><span class="mdlg__cost">18</span></div><p>Buckwheat galette, pear compote, kale, Gammel Knas cheese</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Oxtail Soup</h4><span class="mdlg__cost">18</span></div><p>Braised oxtail, seasonal vegetables, sourdough, confit garlic and sour cream spread</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Chanterelle Croquette</h4><span class="mdlg__cost">12</span></div><p>Salted seasonal cucumber relish, smoked cheese, kohlrabi relish</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Chargrilled Eel</h4><span class="mdlg__cost">22</span></div><p>Smoked and grilled eel, pickled seasonal beetroot, herb yoghurt cream, tomatillo</p></li>
+        <li class="mdlg__section"><h3>Main courses</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Pork &amp; Flatbread</h4><span class="mdlg__cost">16</span></div><p>Organic pork neck, polar flatbread, pickled courgette</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilled Cabbage Roll</h4><span class="mdlg__cost">18</span></div><p>Savoy cabbage, slow-cooked pork cheek, creamy herb sauce, lemon gel</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Beef Ossobuco</h4><span class="mdlg__cost">28</span></div><p>Slow-braised beef ossobuco, grilled beef heart, pumpkin, celeriac</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Potato Dumpling</h4><span class="mdlg__cost">24</span></div><p>Roasted potato, Jerusalem artichoke, porcini espuma, hazelnut oil</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilled Pointed Cabbage</h4><span class="mdlg__cost">14</span></div><p>Almond, apple, citrus cream, fermented garlic, fennel kraut</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Turbot on the Bone</h4><span class="mdlg__cost">44</span></div><p>Brown butter and lemon sauce, kohlrabi salad, blue mussels</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Chargrilled Mackerel</h4><span class="mdlg__cost">29</span></div><p>Wild caper sauce, Farmers Circle courgette</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Guinea Fowl &amp; Pearl Barley</h4><span class="mdlg__cost">32</span></div><p>Guinea fowl breast, pearl barley, pumpkin, sea buckthorn</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Beef Striploin</h4><span class="mdlg__cost">55</span></div><p>Organic Danish beef striploin, bone marrow, fermented garlic, beef jus</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Ribeye</h4><span class="mdlg__cost">65</span></div><p>Organic Danish beef ribeye, farm potatoes, beef jus</p></li>
+        <li class="mdlg__section"><h3>Sides</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Farm Potatoes</h4><span class="mdlg__cost">8</span></div><p>Butter-confit potatoes, dill, mustard, sour cream, capers</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>14 Horses Pickles</h4><span class="mdlg__cost">9</span></div><p>Fermented and pickled vegetables</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Pearl Barley</h4><span class="mdlg__cost">8</span></div><p>Vegetable stock, Julso Maestro cheese, sage, pecans</p></li>
+        <li class="mdlg__section"><h3>Desserts</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Rice Pudding</h4><span class="mdlg__cost">8</span></div><p>Rice, almonds, Madagascar vanilla, cherry jam</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Carrot &amp; Sea Buckthorn</h4><span class="mdlg__cost">8</span></div><p>Almond sponge, pumpkin cream, sea buckthorn, puffed buckwheat</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Malted Bread Pie</h4><span class="mdlg__cost">9</span></div><p>Dark bread, dark chocolate, liquorice, lingonberries</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Plum &amp; Brown Butter</h4><span class="mdlg__cost">8</span></div><p>Plum compote, brown butter ice cream, brownie</p></li>
+      </ul>
+      <div class="mdlg__notes"><p>Please inform our staff of any dietary preferences before ordering.</p><p>All prices in EUR</p></div>
     </section>
   </div>
   <button type="button" class="soon__close mdlg__close" data-menu-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>

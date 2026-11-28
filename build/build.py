@@ -317,7 +317,98 @@ MENUS = {
         },
     },
 }
-MENU_KEYS = ["tasting", None]  # order matches t["menus"]; None = à la carte (coming soon)
+# À la carte, copied word for word from the restaurant's PDFs (14_Horses_Menu_EN/LT, Nov 2026).
+ALACARTE = {
+    "en": {
+        "title": "À la carte",
+        "sections": [
+            ("Appetisers", [
+                ("14 Horses Bread Selection", "Poppy seed sourdough, Bistro Deluxe malt bread, kefir butter, herb salt", "8"),
+                ("Farmers Circle Platter", "Farmers Circle cured meats, selected Danish cheeses, cherry jam, mostarda", "22"),
+            ]),
+            ("Starters", [
+                ("Beef Tartare", "Brioche, organic beef, hazelnuts, plum, Gammel Knas cheese", "16"),
+                ("Sardine Crudo", "Cured Baltic sardines, fennel, sea buckthorn, buckwheat croustade", "15"),
+                ("Shrimp Smørrebrød", "Poppy seed bread, fjord shrimps, tarragon, trout roe, organic egg", "24"),
+                ("Beef Terrine", "Organic beef, whipped butter, mostarda, salted cucumber, Bistro Deluxe bread", "22"),
+                ("Grilled Duck Hearts", "Buckwheat galette, pear compote, kale, Gammel Knas cheese", "18"),
+                ("Oxtail Soup", "Braised oxtail, seasonal vegetables, sourdough, confit garlic and sour cream spread", "18"),
+                ("Chanterelle Croquette", "Salted seasonal cucumber relish, smoked cheese, kohlrabi relish", "12"),
+                ("Chargrilled Eel", "Smoked and grilled eel, pickled seasonal beetroot, herb yoghurt cream, tomatillo", "22"),
+            ]),
+            ("Main courses", [
+                ("Pork &amp; Flatbread", "Organic pork neck, polar flatbread, pickled courgette", "16"),
+                ("Grilled Cabbage Roll", "Savoy cabbage, slow-cooked pork cheek, creamy herb sauce, lemon gel", "18"),
+                ("Beef Ossobuco", "Slow-braised beef ossobuco, grilled beef heart, pumpkin, celeriac", "28"),
+                ("Potato Dumpling", "Roasted potato, Jerusalem artichoke, porcini espuma, hazelnut oil", "24"),
+                ("Grilled Pointed Cabbage", "Almond, apple, citrus cream, fermented garlic, fennel kraut", "14"),
+                ("Turbot on the Bone", "Brown butter and lemon sauce, kohlrabi salad, blue mussels", "44"),
+                ("Chargrilled Mackerel", "Wild caper sauce, Farmers Circle courgette", "29"),
+                ("Guinea Fowl &amp; Pearl Barley", "Guinea fowl breast, pearl barley, pumpkin, sea buckthorn", "32"),
+                ("Beef Striploin", "Organic Danish beef striploin, bone marrow, fermented garlic, beef jus", "55"),
+                ("Ribeye", "Organic Danish beef ribeye, farm potatoes, beef jus", "65"),
+            ]),
+            ("Sides", [
+                ("Farm Potatoes", "Butter-confit potatoes, dill, mustard, sour cream, capers", "8"),
+                ("14 Horses Pickles", "Fermented and pickled vegetables", "9"),
+                ("Pearl Barley", "Vegetable stock, Julso Maestro cheese, sage, pecans", "8"),
+            ]),
+            ("Desserts", [
+                ("Rice Pudding", "Rice, almonds, Madagascar vanilla, cherry jam", "8"),
+                ("Carrot &amp; Sea Buckthorn", "Almond sponge, pumpkin cream, sea buckthorn, puffed buckwheat", "8"),
+                ("Malted Bread Pie", "Dark bread, dark chocolate, liquorice, lingonberries", "9"),
+                ("Plum &amp; Brown Butter", "Plum compote, brown butter ice cream, brownie", "8"),
+            ]),
+        ],
+        "notes": ["Please inform our staff of any dietary preferences before ordering.", "All prices in EUR"],
+    },
+    "lt": {
+        "title": "À la carte",
+        "sections": [
+            ("Užkandžiai", [
+                ("„14 Horses“ Duona", "Raugo duona su aguonomis, „Bistro Deluxe“ salyklinė duona, kefyro sviestas, žolelių druska", "8"),
+                ("„Farmers Circle“ užkandžių rinkinys", "„Farmers Circle“ vytinta mėsa, rinktiniai daniški sūriai, vyšnių uogienė, mostarda", "22"),
+            ]),
+            ("Pirmieji patiekalai", [
+                ("Jautienos tartaras", "Sviestinė bandelė, ekologiška jautiena, lazdynų riešutai, slyva, „Gammel Knas“ sūris", "16"),
+                ("Sardinių crudo", "Sūdytos Baltijos sardinės, pankoliai, šaltalankiai, grikių krepšelis", "15"),
+                ("Atviras sumuštinis su krevetėmis", "Duona su aguonomis, fjordo krevetės, peletrūnai, upėtakio ikrai, ekologiškas kiaušinis", "24"),
+                ("Jautienos Terinas", "Ekologiška jautiena, plaktas sviestas, mostarda, sūdytas agurkas, „Bistro Deluxe“ duona", "22"),
+                ("Grilyje keptos ančių širdelės", "Grikių galetė, kriaušių kompotė, lapiniai kopūstai, „Gammel Knas“ sūris", "18"),
+                ("Jaučio uodegos sriuba", "Troškintos jaučio uodegos, sezoninės daržovės, raugo duona, konfit česnakų ir grietinės užtepėlė", "18"),
+                ("Voveraičių kroketas", "Sūdytų sezoninių agurkų pagardas, rūkytas sūris, kaliaropių pagardas", "12"),
+                ("Ant žarijų keptas ungurys", "Rūkytas ir ant žarijų keptas ungurys, marinuoti sezoniniai burokėliai, žolelių jogurto kremas, dumplainiai", "22"),
+            ]),
+            ("Pagrindiniai patiekalai", [
+                ("Kiaulė ir Duona", "Ekologiška kiaulienos sprandinė, šiaurietiškas duonos paplotėlis, marinuotos cukinijos", "16"),
+                ("Grilyje keptas balandėlis", "Savojinis kopūstas, lėtai troškintas kiaulės žandas, grietinėlės ir žolelių padažas, citrinų gelis", "18"),
+                ("Jaučio ossobuco", "Lėtai troškinta jaučio kulninė, grilyje kepta jaučio širdis, moliūgas, saliero šaknis", "28"),
+                ("Bulvių virtinis", "Ūkio bulvės, topinambai, baravykų puta, lazdynų riešutų aliejus", "24"),
+                ("Grilyje keptas smailiagūžis kopūstas", "Migdolai, obuolys, citrusinis grietinėlės kremas, fermentuoti česnakai, rauginti pankoliai", "14"),
+                ("Otas ant Kaulo", "Deginto sviesto ir citrinų padažas, kaliaropių salotos, mėlynosios midijos", "44"),
+                ("Grilyje kepta Skumbrė", "Laukinių kaparėlių padažas, „Farmers Circle“ ūkio cukinija", "29"),
+                ("Patarška su perlinėmis kruopomis", "Patarškos krūtinėlė, perlinės kruopos, moliūgas, šaltalankiai", "32"),
+                ("Jautienos nugarinė", "Ekologiška jautienos nugarinė iš Danijos, kaulų čiulpai, fermentuoti česnakai, jautienos jus", "55"),
+                ("Antrekotas", "Ekologiškas jautienos antrekotas iš Danijos, ūkio bulvės, jautienos jus", "65"),
+            ]),
+            ("Garnyrai", [
+                ("Ūkio bulvės", "Svieste konfit bulvės, krapai, garstyčios, grietinė, kaparėliai", "8"),
+                ("„14 Horses“ marinuotos daržovės", "Fermentuotos ir marinuotos daržovės", "9"),
+                ("Perlinės kruopos", "Daržovių sultinys, „Julso Maestro“ sūris, šalavijai, karijų riešutai", "8"),
+            ]),
+            ("Desertai", [
+                ("Ryžių pudingas", "Ryžiai, migdolai, Madagaskaro vanilė, vyšnių uogienė", "8"),
+                ("Morkos ir šaltalankiai", "Migdolinis biskvitas, moliūgų kremas, šaltalankiai, pūsti grikiai", "8"),
+                ("Salyklinės duonos pyragas", "Tamsi duona, juodasis šokoladas, saldymedis, bruknės", "9"),
+                ("Slyvos ir degintas sviestas", "Slyvų kompotė, deginto sviesto ledai, šokoladainis", "8"),
+            ]),
+        ],
+        "notes": ["Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.", "Visos kainos nurodytos eurais"],
+    },
+}
+for _lang in ALACARTE:
+    MENUS[_lang]["alacarte"] = ALACARTE[_lang]
+MENU_KEYS = ["tasting", "alacarte"]  # order matches t["menus"]; None would mean "coming soon"
 
 
 def menu_dialog(t: dict) -> str:
@@ -328,7 +419,12 @@ def menu_dialog(t: dict) -> str:
         sel = "true" if k == 0 else "false"
         tabs.append(f'<button type="button" role="tab" class="mdlg__tab" id="mtab-{key}" aria-controls="mpanel-{key}" aria-selected="{sel}" data-menu-tab="{key}">{t["menus"][k]}</button>')
         rows = []
-        for it in d["items"]:
+        if "sections" in d:  # à la carte: headings, dish with price, description
+            for head, dishes in d["sections"]:
+                rows.append(f'        <li class="mdlg__section"><h3>{head}</h3></li>')
+                for name, desc, price in dishes:
+                    rows.append(f'        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>{name}</h4><span class="mdlg__cost">{price}</span></div><p>{desc}</p></li>')
+        for it in d.get("items", []):
             if it[0] == "or":
                 rows.append(f'        <li class="mdlg__or">{it[1]}</li>')
             else:
@@ -340,7 +436,7 @@ def menu_dialog(t: dict) -> str:
             f'      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">\n'
             f'      <h2 class="mdlg__title">{d["title"]}</h2>\n'
             f'      <ul class="mdlg__list">\n' + "\n".join(rows) + '\n      </ul>\n'
-            f'      <p class="mdlg__price">{d["price"]}</p>\n'
+            + (f'      <p class="mdlg__price">{d["price"]}</p>\n' if d.get("price") else '') +
             f'      <div class="mdlg__notes">{notes}</div>\n'
             f'    </section>')
     return (f'<div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="{t["menu_h2"]}">\n'

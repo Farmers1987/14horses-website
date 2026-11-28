@@ -29,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preload" href="/assets/fonts/ZillaSlab-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Karla.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=397e9f08">
+<link rel="stylesheet" href="/assets/style.css?v=b08a3b59">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"14 Horses","url":"https://14horses.lt/","image":"https://14horses.lt/assets/img/hero-wide.jpg","address":{"@type":"PostalAddress","streetAddress":"Dominikonų g. 11","addressLocality":"Vilnius","addressCountry":"LT"},"telephone":"+37061250845","email":"14horses@bfr.lt","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"23:00"}],"servesCuisine":"Baltic, Scandinavian","acceptsReservations":"True"}
 </script>
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Atidaryti meniu"><svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg><svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span aria-hidden="true">Meniu</span></button>
     <div class="nav__links" id="nav-links">
           <a href="#about">Apie mus</a>
-          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Meniu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Kalėdinis degustacinis meniu</button><button type="button" class="nav__subitem" data-soon>À la carte</button></div></div>
+          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Meniu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Kalėdinis degustacinis meniu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
           <a href="#farmers-circle">Farmers Circle</a>
           <a href="#events">Renginiai</a>
           <a href="#policy">Taisyklės</a>
@@ -237,7 +237,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="Meniu">
   <div class="mdlg__scroll">
-    <section class="mdlg__card" id="mpanel-tasting" data-menu-panel="tasting">
+    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Kalėdinis degustacinis meniu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-tasting" id="mpanel-tasting" data-menu-panel="tasting">
       <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
       <h2 class="mdlg__title">Kalėdinis degustacinis meniu</h2>
       <ul class="mdlg__list">
@@ -253,6 +254,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
       <p class="mdlg__price">65 €</p>
       <div class="mdlg__notes"><p>Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.</p><p>Prie sąskaitos pridedamas 10 % aptarnavimo mokestis.</p></div>
+    </section>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-alacarte" id="mpanel-alacarte" data-menu-panel="alacarte" hidden>
+      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
+      <h2 class="mdlg__title">À la carte</h2>
+      <ul class="mdlg__list">
+        <li class="mdlg__section"><h3>Užkandžiai</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>„14 Horses“ Duona</h4><span class="mdlg__cost">8</span></div><p>Raugo duona su aguonomis, „Bistro Deluxe“ salyklinė duona, kefyro sviestas, žolelių druska</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>„Farmers Circle“ užkandžių rinkinys</h4><span class="mdlg__cost">22</span></div><p>„Farmers Circle“ vytinta mėsa, rinktiniai daniški sūriai, vyšnių uogienė, mostarda</p></li>
+        <li class="mdlg__section"><h3>Pirmieji patiekalai</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Jautienos tartaras</h4><span class="mdlg__cost">16</span></div><p>Sviestinė bandelė, ekologiška jautiena, lazdynų riešutai, slyva, „Gammel Knas“ sūris</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Sardinių crudo</h4><span class="mdlg__cost">15</span></div><p>Sūdytos Baltijos sardinės, pankoliai, šaltalankiai, grikių krepšelis</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Atviras sumuštinis su krevetėmis</h4><span class="mdlg__cost">24</span></div><p>Duona su aguonomis, fjordo krevetės, peletrūnai, upėtakio ikrai, ekologiškas kiaušinis</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Jautienos Terinas</h4><span class="mdlg__cost">22</span></div><p>Ekologiška jautiena, plaktas sviestas, mostarda, sūdytas agurkas, „Bistro Deluxe“ duona</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilyje keptos ančių širdelės</h4><span class="mdlg__cost">18</span></div><p>Grikių galetė, kriaušių kompotė, lapiniai kopūstai, „Gammel Knas“ sūris</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Jaučio uodegos sriuba</h4><span class="mdlg__cost">18</span></div><p>Troškintos jaučio uodegos, sezoninės daržovės, raugo duona, konfit česnakų ir grietinės užtepėlė</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Voveraičių kroketas</h4><span class="mdlg__cost">12</span></div><p>Sūdytų sezoninių agurkų pagardas, rūkytas sūris, kaliaropių pagardas</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Ant žarijų keptas ungurys</h4><span class="mdlg__cost">22</span></div><p>Rūkytas ir ant žarijų keptas ungurys, marinuoti sezoniniai burokėliai, žolelių jogurto kremas, dumplainiai</p></li>
+        <li class="mdlg__section"><h3>Pagrindiniai patiekalai</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Kiaulė ir Duona</h4><span class="mdlg__cost">16</span></div><p>Ekologiška kiaulienos sprandinė, šiaurietiškas duonos paplotėlis, marinuotos cukinijos</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilyje keptas balandėlis</h4><span class="mdlg__cost">18</span></div><p>Savojinis kopūstas, lėtai troškintas kiaulės žandas, grietinėlės ir žolelių padažas, citrinų gelis</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Jaučio ossobuco</h4><span class="mdlg__cost">28</span></div><p>Lėtai troškinta jaučio kulninė, grilyje kepta jaučio širdis, moliūgas, saliero šaknis</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Bulvių virtinis</h4><span class="mdlg__cost">24</span></div><p>Ūkio bulvės, topinambai, baravykų puta, lazdynų riešutų aliejus</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilyje keptas smailiagūžis kopūstas</h4><span class="mdlg__cost">14</span></div><p>Migdolai, obuolys, citrusinis grietinėlės kremas, fermentuoti česnakai, rauginti pankoliai</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Otas ant Kaulo</h4><span class="mdlg__cost">44</span></div><p>Deginto sviesto ir citrinų padažas, kaliaropių salotos, mėlynosios midijos</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Grilyje kepta Skumbrė</h4><span class="mdlg__cost">29</span></div><p>Laukinių kaparėlių padažas, „Farmers Circle“ ūkio cukinija</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Patarška su perlinėmis kruopomis</h4><span class="mdlg__cost">32</span></div><p>Patarškos krūtinėlė, perlinės kruopos, moliūgas, šaltalankiai</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Jautienos nugarinė</h4><span class="mdlg__cost">55</span></div><p>Ekologiška jautienos nugarinė iš Danijos, kaulų čiulpai, fermentuoti česnakai, jautienos jus</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Antrekotas</h4><span class="mdlg__cost">65</span></div><p>Ekologiškas jautienos antrekotas iš Danijos, ūkio bulvės, jautienos jus</p></li>
+        <li class="mdlg__section"><h3>Garnyrai</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Ūkio bulvės</h4><span class="mdlg__cost">8</span></div><p>Svieste konfit bulvės, krapai, garstyčios, grietinė, kaparėliai</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>„14 Horses“ marinuotos daržovės</h4><span class="mdlg__cost">9</span></div><p>Fermentuotos ir marinuotos daržovės</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Perlinės kruopos</h4><span class="mdlg__cost">8</span></div><p>Daržovių sultinys, „Julso Maestro“ sūris, šalavijai, karijų riešutai</p></li>
+        <li class="mdlg__section"><h3>Desertai</h3></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Ryžių pudingas</h4><span class="mdlg__cost">8</span></div><p>Ryžiai, migdolai, Madagaskaro vanilė, vyšnių uogienė</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Morkos ir šaltalankiai</h4><span class="mdlg__cost">8</span></div><p>Migdolinis biskvitas, moliūgų kremas, šaltalankiai, pūsti grikiai</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Salyklinės duonos pyragas</h4><span class="mdlg__cost">9</span></div><p>Tamsi duona, juodasis šokoladas, saldymedis, bruknės</p></li>
+        <li class="mdlg__item mdlg__item--priced"><div class="mdlg__row"><h4>Slyvos ir degintas sviestas</h4><span class="mdlg__cost">8</span></div><p>Slyvų kompotė, deginto sviesto ledai, šokoladainis</p></li>
+      </ul>
+      <div class="mdlg__notes"><p>Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.</p><p>Visos kainos nurodytos eurais</p></div>
     </section>
   </div>
   <button type="button" class="soon__close mdlg__close" data-menu-close aria-label="Uždaryti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
