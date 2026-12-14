@@ -29,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preload" href="/assets/fonts/ZillaSlab-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Karla.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=b08a3b59">
+<link rel="stylesheet" href="/assets/style.css?v=90ece226">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"14 Horses","url":"https://14horses.lt/","image":"https://14horses.lt/assets/img/hero-wide.jpg","address":{"@type":"PostalAddress","streetAddress":"Dominikonų g. 11","addressLocality":"Vilnius","addressCountry":"LT"},"telephone":"+37061250845","email":"14horses@bfr.lt","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"23:00"}],"servesCuisine":"Baltic, Scandinavian","acceptsReservations":"True"}
 </script>
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg><svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span aria-hidden="true">Menu</span></button>
     <div class="nav__links" id="nav-links">
           <a href="#about">About us</a>
-          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Menu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Christmas tasting menu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
+          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Menu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Christmas tasting menu</button><button type="button" class="nav__subitem" data-menu="nye">New Year’s tasting menu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
           <a href="#farmers-circle">Farmers Circle</a>
           <a href="#events">Events</a>
           <a href="#policy">Policy</a>
@@ -237,7 +237,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mdlg__scroll">
-    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Christmas tasting menu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
+    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Christmas tasting menu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-nye" aria-controls="mpanel-nye" aria-selected="false" data-menu-tab="nye">New Year’s tasting menu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
     <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-tasting" id="mpanel-tasting" data-menu-panel="tasting">
       <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
       <h2 class="mdlg__title">Christmas Tasting Menu</h2>
@@ -253,6 +253,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li class="mdlg__item mdlg__item--dish"><h3>Carrot &amp; Sea Buckthorn</h3><p>Almond mousse, vanilla sponge, sea buckthorn</p></li>
       </ul>
       <p class="mdlg__price">65 €</p>
+      <div class="mdlg__notes"><p>Please inform our staff of any dietary preferences before ordering.</p><p>A 10% service charge is added to the bill.</p></div>
+    </section>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-nye" id="mpanel-nye" data-menu-panel="nye" hidden>
+      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
+      <p class="mdlg__year">2027</p>
+      <h2 class="mdlg__title">New Year’s Tasting Menu</h2>
+      <ul class="mdlg__list">
+        <li class="mdlg__item mdlg__item--dish"><h3>Langoustine Carpaccio</h3><p>Spring birch sap verjus, pear caramel and apple compote, sea urchin</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Beef Tartare</h3><p>Brioche, Lithuanian beef, hazelnut, pear, Gammel Knas cheese</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Mussels Croustade</h3><p>Organic mussels, buckwheat croustade, pickled chanterelle, apple gel</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Potato Dumpling</h3><p>Roasted potato, Jerusalem artichoke, wild mushroom espuma, hazelnut oil</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Quince Granita</h3><p>Quince, lemon verbena</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Turbot</h3><p>Smoked celeriac, Sandefjord sauce, trout roe</p></li>
+        <li class="mdlg__or">or</li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Tenderloin</h3><p>Juniper jus, carrot pavé, mushroom terrine, black trumpet</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Brown Butter Ice Cream</h3><p>Coffee liqueur, winter cherry</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Cheese Platter</h3><p>Selected Danish cheeses</p></li>
+      </ul>
+      <div class="mdlg__extras"><p class="mdlg__extra">Antonius Caviar 85 €</p><p class="mdlg__extra">Beverage Pairing 65 €</p><p class="mdlg__extra">Non-Alcoholic Pairing 45 €</p></div>
       <div class="mdlg__notes"><p>Please inform our staff of any dietary preferences before ordering.</p><p>A 10% service charge is added to the bill.</p></div>
     </section>
     <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-alacarte" id="mpanel-alacarte" data-menu-panel="alacarte" hidden>
@@ -297,13 +316,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
   <button type="button" class="soon__close mdlg__close" data-menu-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
-<div class="promo" data-promo="julefrokost-2026" data-promo-until="2026-11-28T22:00:00Z" data-promo-img="/assets/img/julefrokost-en.jpg" hidden role="dialog" aria-modal="true" aria-label="Julefrokost">
-  <div class="promo__box">
-    <img class="promo__img" alt="14 Horses Julefrokost – A Danish Christmas Feast. 28 November 2026. €85 per person." width="1200" height="800">
-    <a class="btn btn--light promo__btn" href="https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9uaWdodGxvb3BfVmVudWUYgIDrrcXW6QgM?event_id=ahNzfnNldmVucm9vbXMtc2VjdXJlcjkLEg9uaWdodGxvb3BfVmVudWUYgIDrrcXW6QgMCxIQc3JfR2VuVmVudWVFdmVudBiAgNekveyACgw" rel="noopener" target="_blank" data-promo-go>Tickets</a>
-    <button type="button" class="promo__close" data-promo-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
-</div>
+
 <script src="/assets/main.js?v=7820b7d6" defer></script>
 <script src="/assets/ui.js?v=1595079b" defer></script>
 <script src="/assets/consent.js?v=f489169a" defer></script>

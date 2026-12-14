@@ -829,3 +829,10 @@ html.promo-open { overflow: hidden; }
 .mdlg__cost { font-family: var(--serif); font-size: 18px; color: var(--ink); white-space: nowrap; }
 .mdlg__item--priced p { text-align: left; text-wrap: pretty; margin-top: 2px; }
 @media (max-width: 640px) { .mdlg__row h4 { font-size: 17px; } .mdlg__cost { font-size: 16px; } }
+
+/* New Year's menu: year above the title, caviar and pairings as priced lines; three tabs can wrap */
+.mdlg__year { font-family: var(--serif); font-size: 16px; color: var(--sage); margin: -6px 0 6px; letter-spacing: .04em; }
+.mdlg__extra { font-family: var(--serif); font-size: 20px; color: var(--sage); margin-top: 14px; }
+.mdlg__extras { margin-top: 36px; } .mdlg__extras .mdlg__extra:first-child { margin-top: 0; }
+.mdlg__tabs { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+@media (max-width: 640px) { .mdlg__tabs { border-radius: 18px; } .mdlg__tab { padding: 7px 12px; } .mdlg__extra { font-size: 18px; } }

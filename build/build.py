@@ -75,7 +75,7 @@ EN = {
         "!At our table, this language becomes flavour - bold, distinctive and memorable.",
     ],
     "menu_h2": "Menu",
-    "menus": ["Christmas tasting menu", "À la carte"],
+    "menus": ["Christmas tasting menu", "New Year’s tasting menu", "À la carte"],
     "soon": "Coming soon", "close": "Close",
     "prev": "Previous photos", "next": "Next photos",
     "menu_intro": "Seasonal, local produce meets unexpected combinations, adventurous techniques and bold flavours. The menu follows what the season brings to Farmers Circle.",
@@ -184,7 +184,7 @@ LT = {
         "!Prie mūsų stalo ši kalba įgauna skonį - ryškų, savitą, įsimenantį.",
     ],
     "menu_h2": "Meniu",
-    "menus": ["Kalėdinis degustacinis meniu", "À la carte"],
+    "menus": ["Kalėdinis degustacinis meniu", "Naujųjų metų degustacinis meniu", "À la carte"],
     "soon": "Jau netrukus", "close": "Uždaryti",
     "prev": "Ankstesnės nuotraukos", "next": "Kitos nuotraukos",
     "menu_intro": "Sezoniškumas ir vietiniai produktai susitinka su netikėtais deriniais, drąsiomis technikomis ir ryškiais skoniais. Meniu seka tai, ką sezonas atneša į „Farmers Circle“ ūkį.",
@@ -408,7 +408,47 @@ ALACARTE = {
 }
 for _lang in ALACARTE:
     MENUS[_lang]["alacarte"] = ALACARTE[_lang]
-MENU_KEYS = ["tasting", "alacarte"]  # order matches t["menus"]; None would mean "coming soon"
+# New Year's tasting menu, copied word for word from 14_Horses_New_Year_Tasting_Menu_A5 (EN/LT), Dec 2026.
+# The PDF gives no price for the menu itself, only the caviar and the two pairings.
+NYE = {
+    "en": {
+        "year": "2027", "title": "New Year’s Tasting Menu",
+        "items": [
+            ("dish", "Langoustine Carpaccio", "Spring birch sap verjus, pear caramel and apple compote, sea urchin"),
+            ("dish", "Beef Tartare", "Brioche, Lithuanian beef, hazelnut, pear, Gammel Knas cheese"),
+            ("dish", "Mussels Croustade", "Organic mussels, buckwheat croustade, pickled chanterelle, apple gel"),
+            ("dish", "Potato Dumpling", "Roasted potato, Jerusalem artichoke, wild mushroom espuma, hazelnut oil"),
+            ("dish", "Quince Granita", "Quince, lemon verbena"),
+            ("dish", "Turbot", "Smoked celeriac, Sandefjord sauce, trout roe"),
+            ("or", "or"),
+            ("dish", "Tenderloin", "Juniper jus, carrot pavé, mushroom terrine, black trumpet"),
+            ("dish", "Brown Butter Ice Cream", "Coffee liqueur, winter cherry"),
+            ("dish", "Cheese Platter", "Selected Danish cheeses"),
+        ],
+        "extras": ["Antonius Caviar 85 €", "Beverage Pairing 65 €", "Non-Alcoholic Pairing 45 €"],
+        "notes": ["Please inform our staff of any dietary preferences before ordering.", "A 10% service charge is added to the bill."],
+    },
+    "lt": {
+        "year": "2027", "title": "Naujųjų metų degustacinis meniu",
+        "items": [
+            ("dish", "Langustinų karpačas", "Pavasario beržų sulos verjus, kriaušių karamelė ir obuolių kompotė, jūrų ežys"),
+            ("dish", "Jautienos tartaras", "Sviestinė bandelė, lietuviška jautiena, lazdynų riešutai, kriaušė, „Gammel Knas“ sūris"),
+            ("dish", "Midijų krepšelis", "Ekologiškos midijos, grikių krepšelis, marinuotos voveraitės, obuolių gelis"),
+            ("dish", "Bulvių virtinis", "Keptos bulvės, topinambai, miško grybų espuma, lazdynų riešutų aliejus"),
+            ("dish", "Svarainių granita", "Svarainiai, citrininė verbena"),
+            ("dish", "Otas", "Rūkytas salieras, „Sandefjord“ padažas, upėtakio ikrai"),
+            ("or", "arba"),
+            ("dish", "Jautienos išpjova", "Kadagių jus, morkų pavé, grybų terinas, juodieji trimitėliai"),
+            ("dish", "Deginto sviesto ledai", "Kavos likeris, žiemos vyšnia"),
+            ("dish", "Sūrių rinkinys", "Atrinktų daniškų sūrių rinkinys"),
+        ],
+        "extras": ["„Antonius“ ikrai 85 €", "Gėrimų derinys 65 €", "Nealkoholinių gėrimų derinys 45 €"],
+        "notes": ["Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.", "Prie sąskaitos pridedamas 10 % aptarnavimo mokestis."],
+    },
+}
+for _lang in NYE:
+    MENUS[_lang]["nye"] = NYE[_lang]
+MENU_KEYS = ["tasting", "nye", "alacarte"]  # order matches t["menus"]; None would mean "coming soon"
 
 
 def menu_dialog(t: dict) -> str:
@@ -434,9 +474,11 @@ def menu_dialog(t: dict) -> str:
         panels.append(
             f'    <section class="mdlg__card"{' role="tabpanel" aria-labelledby="mtab-' + key + '"' if len([x for x in MENU_KEYS if x]) > 1 else ''} id="mpanel-{key}" data-menu-panel="{key}"{"" if k == 0 else " hidden"}>\n'
             f'      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">\n'
+            + (f'      <p class="mdlg__year">{d["year"]}</p>\n' if d.get("year") else '') +
             f'      <h2 class="mdlg__title">{d["title"]}</h2>\n'
             f'      <ul class="mdlg__list">\n' + "\n".join(rows) + '\n      </ul>\n'
             + (f'      <p class="mdlg__price">{d["price"]}</p>\n' if d.get("price") else '') +
+            ((f'      <div class="mdlg__extras">' + "".join(f'<p class="mdlg__extra">{x}</p>' for x in d["extras"]) + '</div>\n') if d.get("extras") else '') +
             f'      <div class="mdlg__notes">{notes}</div>\n'
             f'    </section>')
     return (f'<div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="{t["menu_h2"]}">\n'

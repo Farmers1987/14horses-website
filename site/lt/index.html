@@ -29,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preload" href="/assets/fonts/ZillaSlab-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Karla.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=b08a3b59">
+<link rel="stylesheet" href="/assets/style.css?v=90ece226">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"14 Horses","url":"https://14horses.lt/","image":"https://14horses.lt/assets/img/hero-wide.jpg","address":{"@type":"PostalAddress","streetAddress":"Dominikonų g. 11","addressLocality":"Vilnius","addressCountry":"LT"},"telephone":"+37061250845","email":"14horses@bfr.lt","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"23:00"}],"servesCuisine":"Baltic, Scandinavian","acceptsReservations":"True"}
 </script>
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Atidaryti meniu"><svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg><svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span aria-hidden="true">Meniu</span></button>
     <div class="nav__links" id="nav-links">
           <a href="#about">Apie mus</a>
-          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Meniu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Kalėdinis degustacinis meniu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
+          <div class="nav__item nav__item--menu"><button type="button" class="nav__menu-btn" aria-haspopup="true">Meniu</button><div class="nav__sub"><button type="button" class="nav__subitem" data-menu="tasting">Kalėdinis degustacinis meniu</button><button type="button" class="nav__subitem" data-menu="nye">Naujųjų metų degustacinis meniu</button><button type="button" class="nav__subitem" data-menu="alacarte">À la carte</button></div></div>
           <a href="#farmers-circle">Farmers Circle</a>
           <a href="#events">Renginiai</a>
           <a href="#policy">Taisyklės</a>
@@ -237,7 +237,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="Meniu">
   <div class="mdlg__scroll">
-    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Kalėdinis degustacinis meniu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
+    <div class="mdlg__tabs" role="tablist"><button type="button" role="tab" class="mdlg__tab" id="mtab-tasting" aria-controls="mpanel-tasting" aria-selected="true" data-menu-tab="tasting">Kalėdinis degustacinis meniu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-nye" aria-controls="mpanel-nye" aria-selected="false" data-menu-tab="nye">Naujųjų metų degustacinis meniu</button><button type="button" role="tab" class="mdlg__tab" id="mtab-alacarte" aria-controls="mpanel-alacarte" aria-selected="false" data-menu-tab="alacarte">À la carte</button></div>
     <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-tasting" id="mpanel-tasting" data-menu-panel="tasting">
       <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
       <h2 class="mdlg__title">Kalėdinis degustacinis meniu</h2>
@@ -253,6 +253,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li class="mdlg__item mdlg__item--dish"><h3>Morkos ir šaltalankiai</h3><p>Migdolų putėsiai, vanilinis biskvitas, šaltalankiai</p></li>
       </ul>
       <p class="mdlg__price">65 €</p>
+      <div class="mdlg__notes"><p>Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.</p><p>Prie sąskaitos pridedamas 10 % aptarnavimo mokestis.</p></div>
+    </section>
+    <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-nye" id="mpanel-nye" data-menu-panel="nye" hidden>
+      <img class="mdlg__logo" src="/assets/logo.png" alt="" width="70" height="86">
+      <p class="mdlg__year">2027</p>
+      <h2 class="mdlg__title">Naujųjų metų degustacinis meniu</h2>
+      <ul class="mdlg__list">
+        <li class="mdlg__item mdlg__item--dish"><h3>Langustinų karpačas</h3><p>Pavasario beržų sulos verjus, kriaušių karamelė ir obuolių kompotė, jūrų ežys</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Jautienos tartaras</h3><p>Sviestinė bandelė, lietuviška jautiena, lazdynų riešutai, kriaušė, „Gammel Knas“ sūris</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Midijų krepšelis</h3><p>Ekologiškos midijos, grikių krepšelis, marinuotos voveraitės, obuolių gelis</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Bulvių virtinis</h3><p>Keptos bulvės, topinambai, miško grybų espuma, lazdynų riešutų aliejus</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Svarainių granita</h3><p>Svarainiai, citrininė verbena</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Otas</h3><p>Rūkytas salieras, „Sandefjord“ padažas, upėtakio ikrai</p></li>
+        <li class="mdlg__or">arba</li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Jautienos išpjova</h3><p>Kadagių jus, morkų pavé, grybų terinas, juodieji trimitėliai</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Deginto sviesto ledai</h3><p>Kavos likeris, žiemos vyšnia</p></li>
+        <li class="mdlg__item mdlg__item--dish"><h3>Sūrių rinkinys</h3><p>Atrinktų daniškų sūrių rinkinys</p></li>
+      </ul>
+      <div class="mdlg__extras"><p class="mdlg__extra">„Antonius“ ikrai 85 €</p><p class="mdlg__extra">Gėrimų derinys 65 €</p><p class="mdlg__extra">Nealkoholinių gėrimų derinys 45 €</p></div>
       <div class="mdlg__notes"><p>Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.</p><p>Prie sąskaitos pridedamas 10 % aptarnavimo mokestis.</p></div>
     </section>
     <section class="mdlg__card" role="tabpanel" aria-labelledby="mtab-alacarte" id="mpanel-alacarte" data-menu-panel="alacarte" hidden>
@@ -297,13 +316,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
   <button type="button" class="soon__close mdlg__close" data-menu-close aria-label="Uždaryti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
-<div class="promo" data-promo="julefrokost-2026" data-promo-until="2026-11-28T22:00:00Z" data-promo-img="/assets/img/julefrokost-lt.jpg" hidden role="dialog" aria-modal="true" aria-label="Julefrokost">
-  <div class="promo__box">
-    <img class="promo__img" alt="14 Horses Julefrokost – Danų kalėdinė puota. 2026 m. lapkričio 28 d. 85 € vienam asmeniui." width="1200" height="800">
-    <a class="btn btn--light promo__btn" href="https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9uaWdodGxvb3BfVmVudWUYgIDrrcXW6QgM?event_id=ahNzfnNldmVucm9vbXMtc2VjdXJlcjkLEg9uaWdodGxvb3BfVmVudWUYgIDrrcXW6QgMCxIQc3JfR2VuVmVudWVFdmVudBiAgNekveyACgw" rel="noopener" target="_blank" data-promo-go>Bilietai</a>
-    <button type="button" class="promo__close" data-promo-close aria-label="Uždaryti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
-</div>
+
 <script src="/assets/main.js?v=7820b7d6" defer></script>
 <script src="/assets/ui.js?v=1595079b" defer></script>
 <script src="/assets/consent.js?v=f489169a" defer></script>
