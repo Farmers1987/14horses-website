@@ -63,6 +63,25 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.documentElement.classList.contains('soon-open')) closeSoon();
   });
+  // ----- Menus with an end date (e.g. the Christmas menu) disappear by themselves -----
+  (function () {
+    var d = document.querySelector('[data-menu-dialog]');
+    if (!d) return;
+    var until = {};
+    try { until = JSON.parse(d.getAttribute('data-menu-until') || '{}'); } catch (e) {}
+    var gone = Object.keys(until).filter(function (k) { return Date.now() >= Date.parse(until[k]); });
+    if (!gone.length) return;
+    gone.forEach(function (k) {
+      d.querySelectorAll('[data-menu-tab="' + k + '"], [data-menu-panel="' + k + '"]').forEach(function (el) { el.remove(); });
+      document.querySelectorAll('.nav__sub [data-menu="' + k + '"]').forEach(function (el) { el.remove(); });
+    });
+    var first = d.querySelector('[data-menu-tab]');
+    var fallback = first ? first.getAttribute('data-menu-tab') : null;
+    gone.forEach(function (k) {
+      document.querySelectorAll('[data-menu="' + k + '"]').forEach(function (el) { if (fallback) el.setAttribute('data-menu', fallback); });
+    });
+  })();
+
   // ----- Menus: Tasting / Gastronomy week in one window with two tabs -----
   var menuFocus = null;
   function showTab(d, key) {

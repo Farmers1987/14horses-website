@@ -836,3 +836,4 @@ html.promo-open { overflow: hidden; }
 .mdlg__extras { margin-top: 36px; } .mdlg__extras .mdlg__extra:first-child { margin-top: 0; }
 .mdlg__tabs { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 @media (max-width: 640px) { .mdlg__tabs { border-radius: 18px; } .mdlg__tab { padding: 7px 12px; } .mdlg__extra { font-size: 18px; } }
+.mdlg__price + .mdlg__extras { margin-top: 12px; } .mdlg__price + .mdlg__extras .mdlg__extra { font-size: 17px; }

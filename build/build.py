@@ -409,7 +409,7 @@ ALACARTE = {
 for _lang in ALACARTE:
     MENUS[_lang]["alacarte"] = ALACARTE[_lang]
 # New Year's tasting menu, copied word for word from 14_Horses_New_Year_Tasting_Menu_A5 (EN/LT), Dec 2026.
-# The PDF gives no price for the menu itself, only the caviar and the two pairings.
+# Updated 15 Dec 2026 from 14_Horses_New_Year_Menu_Web_EN/LT: price 119 €, caviar add-on, no pairings.
 NYE = {
     "en": {
         "year": "2027", "title": "New Year’s Tasting Menu",
@@ -425,7 +425,8 @@ NYE = {
             ("dish", "Brown Butter Ice Cream", "Coffee liqueur, winter cherry"),
             ("dish", "Cheese Platter", "Selected Danish cheeses"),
         ],
-        "extras": ["Antonius Caviar 85 €", "Beverage Pairing 65 €", "Non-Alcoholic Pairing 45 €"],
+        "price": "119 €",
+        "extras": ["Antonius Oscietra Caviar 5* · 30 g · 85 €"],
         "notes": ["Please inform our staff of any dietary preferences before ordering.", "A 10% service charge is added to the bill."],
     },
     "lt": {
@@ -442,13 +443,16 @@ NYE = {
             ("dish", "Deginto sviesto ledai", "Kavos likeris, žiemos vyšnia"),
             ("dish", "Sūrių rinkinys", "Atrinktų daniškų sūrių rinkinys"),
         ],
-        "extras": ["„Antonius“ ikrai 85 €", "Gėrimų derinys 65 €", "Nealkoholinių gėrimų derinys 45 €"],
+        "price": "119 €",
+        "extras": ["„Antonius Oscietra“ ikrai 5* · 30 g · 85 €"],
         "notes": ["Apie mitybos pageidavimus prašome informuoti personalą prieš užsakant.", "Prie sąskaitos pridedamas 10 % aptarnavimo mokestis."],
     },
 }
 for _lang in NYE:
     MENUS[_lang]["nye"] = NYE[_lang]
-MENU_KEYS = ["tasting", "nye", "alacarte"]  # order matches t["menus"]; None would mean "coming soon"
+MENU_KEYS = ["tasting", "nye", "alacarte"]
+# Menus that take themselves off the site after a date (checked in the browser, so no rebuild is needed).
+MENU_UNTIL = {"tasting": "2027-01-08T22:00:00Z"}  # Christmas tasting menu: until end of 8 Jan 2027, Vilnius time  # order matches t["menus"]; None would mean "coming soon"
 
 
 def menu_dialog(t: dict) -> str:
@@ -481,7 +485,8 @@ def menu_dialog(t: dict) -> str:
             ((f'      <div class="mdlg__extras">' + "".join(f'<p class="mdlg__extra">{x}</p>' for x in d["extras"]) + '</div>\n') if d.get("extras") else '') +
             f'      <div class="mdlg__notes">{notes}</div>\n'
             f'    </section>')
-    return (f'<div class="mdlg" data-menu-dialog hidden role="dialog" aria-modal="true" aria-label="{t["menu_h2"]}">\n'
+    import json as _json
+    return (f'<div class="mdlg" data-menu-dialog data-menu-until=\'{_json.dumps(MENU_UNTIL)}\' hidden role="dialog" aria-modal="true" aria-label="{t["menu_h2"]}">\n'
             f'  <div class="mdlg__scroll">\n'
             + (f'    <div class="mdlg__tabs" role="tablist">{"".join(tabs)}</div>\n' if len(tabs) > 1 else '')
             + "\n".join(panels) +
